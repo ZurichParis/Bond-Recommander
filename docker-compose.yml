@@ -1,0 +1,30 @@
+services:
+  bond-recommender-dev:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: bond-recommender-dev
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount source code for live editing
+      - ./src:/app/src:ro
+      - ./app.py:/app/app.py:ro
+      - ./CLAUDE.md:/app/CLAUDE.md:ro
+      
+      # Mount CSV data file
+      - ./RFQ_Data_Challenge_HEC_Mock.csv:/app/RFQ_Data_Challenge_HEC_Mock.csv:ro
+      
+      # Mount any additional data files if needed (create if doesn't exist)
+      - ./data:/app/data:rw
+    environment:
+      - STREAMLIT_SERVER_FILE_WATCHER_TYPE=poll
+      - STREAMLIT_SERVER_RUN_ON_SAVE=true
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

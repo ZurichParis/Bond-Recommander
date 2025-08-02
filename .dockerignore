@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+LICENSE
+
+# Conda
+environment.yml
+
+# Old files (if keeping reorganized structure)
+rfq_data_loader.py
+preprocesser.py
+client.py
+unique_ISIN.py
+sim_matrix.py
+new_bond.py
+
+# Data files - will be mounted as volumes in dev
+# *.csv (commented out to allow CSV in build context)
+# data/ (commented out to allow data directory)
